@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maqroll Librería | Catálogo</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --vintage-bg: #f4f1ea;
+            --dark-wood: #4a3728;
+            --accent-gold: #8b5e3c;
+        }
+
+        body { 
+            background-color: var(--vintage-bg); 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            color: #333;
+        }
+
+        .navbar-brand { 
+            font-weight: 800; 
+            color: var(--dark-wood) !important; 
+            letter-spacing: 1px;
+        }
+
+        /* Estilos del botón Carrito */
+        .btn-cart-nav {
+            transition: all 0.3s ease;
+            border: 1px solid var(--dark-wood);
+            color: var(--dark-wood);
+        }
+
+        .btn-cart-nav:hover {
+            background-color: var(--dark-wood);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        /* Contenedor de imagen con aspecto de libro */
+        .portada-contenedor {
+            height: 280px;
+            background-color: #e9e4d9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            cursor: zoom-in;
+            position: relative;
+        }
+
+        .card { 
+            border: none; 
+            border-radius: 4px; 
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1); 
+        }
+
+        .btn-buy { 
+            background-color: var(--dark-wood); 
+            color: white; 
+            border-radius: 2px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px;
+            border: none;
+        }
+
+        .btn-buy:hover { 
+            background-color: var(--accent-gold); 
+            color: white; 
+        }
+
+        .precio { 
+            color: var(--accent-gold); 
+            font-weight: 700; 
+            font-size: 1.1rem;
+        }
+
+        .cart-badge {
+            font-size: 0.7rem;
+            vertical-align: top;
+        }
+
+        /* Estilos específicos para el Modal de Galería */
+        .modal-content {
+            background-color: var(--vintage-bg);
+            border: none;
+            border-radius: 0;
+        }
+        .carousel-item {
+            height: 400px;
+            background-color: #e9e4d9;
+        }
+        .carousel-item i {
+            font-size: 5rem;
+            color: var(--dark-wood);
+            opacity: 0.3;
+        }
+        .gallery-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(74, 55, 40, 0.7);
+            color: white;
+            padding: 2px 8px;
+            font-size: 0.65rem;
+            border-radius: 20px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="PantallaPrincipal.html">MAQROLL <span class="fw-light text-muted">LIBRERÍA</span></a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="MiCuenta.html" class="text-decoration-none text-dark small d-none d-sm-block fw-bold">MI CUENTA</a>
+                
+                <!-- Botón Carrito con Link -->
+                <a href="Carrito.html" class="btn btn-cart-nav btn-sm position-relative d-flex align-items-center px-3">
+                    <i class="bi bi-cart3"></i> 
+                    <span class="ms-2 d-none d-sm-inline fw-bold">CARRITO</span>
+                    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido -->
+    <main class="container">
+        <div class="row g-4">
+            
+            <!-- Libro 1 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100">
+                    <div class="portada-contenedor" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <span class="gallery-tag"><i class="bi bi-camera"></i> 3</span>
+                        <i class="bi bi-book-half text-muted opacity-25" style="font-size: 4rem;"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column text-center">
+                        <h6 class="card-title fw-bold mb-1 text-truncate">Crónicas de Maqroll</h6>
+                        <p class="text-muted small mb-3">Álvaro Mutis</p>
+                        <div class="mt-auto">
+                            <span class="precio d-block mb-2">$850.00 MXN</span>
+                            <button class="btn btn-buy w-100 add-to-cart">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Libro 2 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100">
+                    <div class="portada-contenedor" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <span class="gallery-tag"><i class="bi bi-camera"></i> 2</span>
+                        <i class="bi bi-book-half text-muted opacity-25" style="font-size: 4rem;"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column text-center">
+                        <h6 class="card-title fw-bold mb-1 text-truncate">1984</h6>
+                        <p class="text-muted small mb-3">George Orwell</p>
+                        <div class="mt-auto">
+                            <span class="precio d-block mb-2">$320.00 MXN</span>
+                            <button class="btn btn-buy w-100 add-to-cart">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Libro 3 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100">
+                    <div class="portada-contenedor" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <span class="gallery-tag"><i class="bi bi-camera"></i> 4</span>
+                        <i class="bi bi-book-half text-muted opacity-25" style="font-size: 4rem;"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column text-center">
+                        <h6 class="card-title fw-bold mb-1 text-truncate">Germinal</h6>
+                        <p class="text-muted small mb-3">Émile Zola</p>
+                        <div class="mt-auto">
+                            <span class="precio d-block mb-2">$420.00 MXN</span>
+                            <button class="btn btn-buy w-100 add-to-cart">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Libro 4 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100">
+                    <div class="portada-contenedor" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <span class="gallery-tag"><i class="bi bi-camera"></i> 3</span>
+                        <i class="bi bi-book-half text-muted opacity-25" style="font-size: 4rem;"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column text-center">
+                        <h6 class="card-title fw-bold mb-1 text-truncate">Historia de México</h6>
+                        <p class="text-muted small mb-3">José Vasconcelos</p>
+                        <div class="mt-auto">
+                            <span class="precio d-block mb-2">$550.00 MXN</span>
+                            <button class="btn btn-buy w-100 add-to-cart">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- MODAL DE GALERÍA -->
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content shadow-lg">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title small fw-bold text-uppercase" id="galleryModalLabel" style="color: var(--dark-wood)">Detalles del Ejemplar</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="carouselLibro" class="carousel slide carousel-dark" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselLibro" data-bs-slide-to="0" class="active"></button>
+                            <button type="button" data-bs-target="#carouselLibro" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#carouselLibro" data-bs-slide-to="2"></button>
+                        </div>
+                        <div class="carousel-inner text-center">
+                            <div class="carousel-item active d-flex align-items-center justify-content-center">
+                                <div><i class="bi bi-image"></i><p class="small text-muted mt-2">Vista de Portada</p></div>
+                            </div>
+                            <div class="carousel-item d-flex align-items-center justify-content-center">
+                                <div><i class="bi bi-journal-text"></i><p class="small text-muted mt-2">Detalle de Interiores</p></div>
+                            </div>
+                            <div class="carousel-item d-flex align-items-center justify-content-center">
+                                <div><i class="bi bi-bookmark-star"></i><p class="small text-muted mt-2">Estado del Lomo</p></div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselLibro" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselLibro" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-3 bg-white">
+                    <button type="button" class="btn btn-buy px-4" data-bs-dismiss="modal">Regresar al catálogo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-5 py-5 border-top">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <p class="small text-muted text-uppercase fw-bold mb-3">Métodos de pago:</p>
+                    <div class="h3 opacity-50 d-flex gap-3 justify-content-center justify-content-md-start">
+                        <i class="bi bi-credit-card-2-front"></i>
+                        <i class="bi bi-paypal"></i>
+                        <i class="bi bi-bank"></i>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="small text-muted mb-0">© 2026 Maqroll Librería  Rescate y catalogación de libros usados con historia. Envíos garantizados a todo el país.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Lógica Carrito -->
+    <script>
+        let count = 0;
+        const countDisplay = document.getElementById('cart-count');
+        
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                count++;
+                countDisplay.innerText = count;
+                
+                button.innerHTML = '<i class="bi bi-check2"></i> Añadido';
+                button.classList.replace('btn-buy', 'btn-success');
+                
+                setTimeout(() => {
+                    button.innerHTML = 'Agregar';
+                    button.classList.replace('btn-success', 'btn-buy');
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

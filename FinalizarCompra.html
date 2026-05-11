@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra | Maqroll Librería</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --vintage-bg: #f4f1ea;
+            --dark-wood: #4a3728;
+            --accent-gold: #8b5e3c;
+            --soft-border: #dcd7cc;
+            --mercadopago-blue: #009ee3;
+        }
+
+        body { 
+            background-color: var(--vintage-bg); 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            color: var(--dark-wood);
+        }
+
+        .navbar-brand { 
+            font-weight: 800; 
+            color: var(--dark-wood) !important; 
+            letter-spacing: 1px;
+        }
+
+        /* Estructura de Checkout */
+        .checkout-container {
+            max-width: 1000px;
+            margin-top: 40px;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid var(--soft-border);
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-bottom: 2px solid var(--vintage-bg);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            color: var(--accent-gold);
+        }
+
+        /* Formulario */
+        .form-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #777;
+        }
+
+        .form-control {
+            border: 1px solid var(--soft-border);
+            border-radius: 2px;
+            padding: 12px;
+            background-color: #fafafa;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: var(--accent-gold);
+            background-color: white;
+        }
+
+        /* Resumen de Pedido */
+        .order-summary {
+            background-color: #fcfbf9;
+            border-left: 1px solid var(--soft-border);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .product-miniature {
+            width: 50px;
+            height: 70px;
+            background-color: var(--soft-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        /* Botón Finalizar */
+        .btn-finalize {
+            background-color: var(--dark-wood);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-finalize:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Mercado Pago Box */
+        .payment-method-box {
+            border: 1px solid var(--mercadopago-blue);
+            background-color: #f0faff;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background-color: #fcfbf9;
+            border-left: 3px solid var(--accent-gold);
+            padding: 15px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación Simplificada -->
+    <nav class="navbar navbar-light bg-white shadow-sm sticky-top">
+        <div class="container justify-content-center">
+            <a class="navbar-brand" href="PantallaPrincipal.html">MAQROLL <span class="fw-light text-muted">LIBRERÍA</span></a>
+        </div>
+    </nav>
+
+    <div class="container checkout-container mb-5">
+        <div class="row g-5">
+            
+            <!-- Columna Izquierda: Datos y Pago -->
+            <div class="col-lg-7">
+                
+                <!-- 1. Envío -->
+                <div class="section-card shadow-sm">
+                    <h2 class="section-title">1. Información de Envío</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre(s)</label>
+                            <input type="text" class="form-control" placeholder="Ej. Álvaro">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Apellidos</label>
+                            <input type="text" class="form-control" placeholder="Ej. Mutis">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Dirección Completa</label>
+                            <input type="text" class="form-control" placeholder="Calle, número, colonia...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Estado / Provincia</label>
+                            <input type="text" class="form-control" placeholder="CDMX">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Código Postal</label>
+                            <input type="text" class="form-control" placeholder="00000">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Teléfono de contacto</label>
+                            <input type="tel" class="form-control" placeholder="55 1234 5678">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Pago Mercado Pago -->
+                <div class="section-card shadow-sm">
+                    <h2 class="section-title">2. Método de Pago</h2>
+                    
+                    <div class="payment-method-box">
+                        <div class="form-check d-flex align-items-center">
+                            <input class="form-check-input" type="radio" name="payment" id="mercadopago" checked>
+                            <label class="form-check-label w-100 ms-3" for="mercadopago">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold" style="color: var(--mercadopago-blue);">Mercado Pago</span>
+                                    <img src="https://http2.mlstatic.com/frontend-assets/bootstrap-lib/1.0.0/mercadopago_logo_main.svg" alt="Mercado Pago" height="20">
+                                </div>
+                                <div class="small text-muted mt-1">Tarjetas de crédito, débito, transferencias o efectivo.</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="info-box mt-4">
+                        <p class="mb-0">
+                            <i class="bi bi-shield-check text-success me-2"></i>
+                            Al confirmar, serás redirigido a la plataforma segura de <strong>Mercado Pago</strong> para completar tu compra. Maqroll Librería no tiene acceso a tus datos financieros.
+                        </p>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-3 justify-content-center opacity-50">
+                        <i class="bi bi-credit-card-2-front h3"></i>
+                        <i class="bi bi-wallet2 h3"></i>
+                        <i class="bi bi-bank h3"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Resumen -->
+            <div class="col-lg-5">
+                <div class="section-card order-summary shadow-sm">
+                    <h2 class="section-title">Tu Pedido</h2>
+                    
+                    <!-- Producto 1 -->
+                    <div class="d-flex mb-3 align-items-center">
+                        <div class="product-miniature">
+                            <i class="bi bi-book text-muted"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0 small fw-bold">Crónicas de Maqroll</h6>
+                            <span class="text-muted small">1 unidad</span>
+                        </div>
+                        <span class="small fw-bold">$850.00</span>
+                    </div>
+
+                    <!-- Producto 2 -->
+                    <div class="d-flex mb-4 align-items-center">
+                        <div class="product-miniature">
+                            <i class="bi bi-book text-muted"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0 small fw-bold">1984</h6>
+                            <span class="text-muted small">1 unidad</span>
+                        </div>
+                        <span class="small fw-bold">$320.00</span>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Subtotal</span>
+                        <span class="small fw-bold">$1,170.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Envío</span>
+                        <span class="text-success small fw-bold">Gratis</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <span class="fw-bold">TOTAL</span>
+                        <span class="fw-bold h4 mb-0" style="color: var(--accent-gold)">$1,170.00 MXN</span>
+                    </div>
+
+                    <button class="btn btn-finalize" onclick="alert('Redirigiendo a Mercado Pago...')">
+                        Pagar con Mercado Pago
+                    </button>
+
+                    <p class="text-center text-muted mt-3" style="font-size: 0.65rem;">
+                        <i class="bi bi-lock-fill"></i> Transacción segura protegida por SSL
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5 border-top bg-white mt-5">
+        <div class="container text-center">
+            <p class="small text-muted mb-2">MAQROLL LIBRERÍA DE VIEJO</p>
+            <a href="PantallaPrincipal.html" class="text-decoration-none small text-muted">
+                <i class="bi bi-arrow-left"></i> Volver al catálogo
+            </a>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
